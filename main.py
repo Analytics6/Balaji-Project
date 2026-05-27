@@ -1,6 +1,7 @@
 import argparse
 from pathlib import Path
 
+from cnn_models import CNNEncoder
 from dataset import CaseDatabase
 from models import VisionEncoder, ReportGenerator, FaithfulnessVerifier
 
@@ -20,6 +21,12 @@ def parse_args():
         type=str,
         default="data/sample_cases.json",
         help="Path to the JSON file listing reference cases",
+    )
+    parser.add_argument(
+        "--encoder-type",
+        choices=["cnn", "clip"],
+        default="cnn",
+        help="Type of image encoder to use for retrieval",
     )
     parser.add_argument(
         "--top-k",
@@ -43,7 +50,11 @@ def main():
         raise FileNotFoundError(f"Query image not found: {query_path}")
 
     device = args.device
-    encoder = VisionEncoder(device=device)
+    if args.encoder_type == "cnn":
+        encoder = CNNEncoder(device=device)
+    else:
+        encoder = VisionEncoder(device=device)
+
     database = CaseDatabase.load_from_json(args.cases_json, encoder=encoder)
     generator = ReportGenerator(device=device)
     verifier = FaithfulnessVerifier()
