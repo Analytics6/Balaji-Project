@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "case001",
+    "image_path": "WhatsApp Image 2026-05-18 at 10.53.57 AM.jpeg",
+    "report_text": "Portable AP chest X-ray with subtle bilateral patchy opacities. Findings are suspicious for early pneumonia. No pleural effusion or pneumothorax."
+  },
+  {
+    "case_id": "case002",
+    "image_path": "WhatsApp Image 2026-05-18 at 10.54.02 AM.jpeg",
+    "report_text": "Frontal chest radiograph with a normal cardiomediastinal silhouette. Mild interstitial markings are present, but there is no definite consolidation."
+  },
+  {
+    "case_id": "case003",
+    "image_path": "WhatsApp Image 2026-05-18 at 10.54.06 AM.jpeg",
+    "report_text": "Chest X-ray demonstrates clear lung fields and normal heart size. No evidence of focal consolidation, pleural effusion, or pneumothorax."
+  }
+]
