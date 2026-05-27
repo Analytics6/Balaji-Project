@@ -37,12 +37,12 @@ class CNNEncoder(nn.Module):
         features = self.backbone(image_tensor)
         return F.normalize(features, p=2, dim=-1)
 
-    def encode(self, image_path: str) -> torch.Tensor:
+    def encode(self, image_path: str) -> np.ndarray:
         image = Image.open(Path(image_path)).convert("RGB")
         tensor = self.transform(image).unsqueeze(0).to(self.device)
         with torch.no_grad():
             features = self.forward(tensor)
-        return features.cpu().squeeze(0)
+        return features.cpu().numpy().squeeze(0)
 
     def save(self, path: str) -> None:
         state = {"model_state_dict": self.state_dict()}
